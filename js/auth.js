@@ -102,7 +102,7 @@ async function signIn() {
 
     if (data.session) {
         await loadUserData();
-        renderCalendar();
+        window.renderCalendar();
         hideAuth();
     }
 }
