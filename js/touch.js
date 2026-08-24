@@ -30,7 +30,7 @@ calendar.addEventListener("touchend", (event) => {
     } else {
         window.changeMonth("previous");
     }
-    renderCalendar();
+    window.renderCalendar();
 }, { passive: true });
 
 let edgeTouchStartX = 0;

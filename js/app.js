@@ -349,7 +349,7 @@ async function closeDayModalSave() {
 
     try {
         await saveData(selectedDay);
-        renderCalendar();
+        window.renderCalendar();
         modal.classList.add("hidden");
     } catch (error) {
         console.error("Erreur de sauvegarde :",error);
@@ -438,8 +438,8 @@ todayButton.addEventListener("click", () => {
         const today = new Date();
         currentMonth = today.getMonth();
         currentYear = today.getFullYear();
-        renderCalendar();
+        window.renderCalendar();
     }
 );
 
-renderCalendar();
+window.renderCalendar();

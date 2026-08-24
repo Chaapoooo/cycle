@@ -129,7 +129,7 @@ async function checkSession() {
 
     if (data.session) {
         await loadUserData();
-        renderCalendar();
+        window.renderCalendar();
         hideAuth();
     } else {
         showAuth();
