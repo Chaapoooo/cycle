@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cycle</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#111827">
+    <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cycle">
+</head>
+<body>
+
+    <div id="auth-screen">
+        <div class="auth-card">
+            <div class="auth-logo">Cycle</div>
+            <div class="auth-heading">
+                <h1 id="auth-title">Bienvenue 👋</h1>
+                <p id="auth-subtitle">VOS données.</p>
+            </div>
+            <form id="auth-form">
+                <div class="auth-field">
+                    <label for="auth-email">Adresse e-mail</label>
+                    <input type="email" id="auth-email" autocomplete="email" placeholder="exemple@exemple.com" required>
+                </div>
+                <div class="auth-field">
+                    <label for="auth-password">Mot de passe</label>
+                    <input type="password" id="auth-password" autocomplete="current-password" placeholder="••••••••" required>
+                </div>
+                <div class="auth-field hidden" id="auth-confirm-field">
+                    <label for="auth-confirm"> Confirmer le mot de passe </label>
+                    <input type="password" id="auth-confirm" autocomplete="new-password" placeholder="••••••••">
+                </div>
+                <button type="submit" id="auth-submit">Se connecter</button>
+            </form>
+            <button type="button" id="auth-switch">Créer un compte</button>
+            <p id="auth-error" class="auth-error"></p>
+        </div>
+    </div>
+
+    <div id="couple-modal" class="modal hidden">
+        <div class="modal-content couple-modal-content">
+            <button id="close-couple">×</button>
+            <div class="couple-modal-icon">💞</div>
+            <h2 class="couple-titre">Votre espace à deux</h2>
+            <p class="couple-description">
+                Créez un espace partagé avec votre partenaire
+                ou rejoignez le sien avec un code.
+            </p>
+            <button id="create-couple" class="couple-primary">Créer un couple</button>
+            <div class="couple-divider">
+                <span>ou</span>
+            </div>
+
+            <input id="invite-code" type="text" maxlength="8" placeholder="CODE D'INVITATION" autocomplete="off" spellcheck="false">
+            <button id="join-couple" class="couple-secondary">Rejoindre un couple</button>
+            <p id="couple-error" class="couple-error"></p>
+        </div>
+    </div>
+
+    <button id="settings-button" class="settings-button">⚙️</button>
+
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content settings-modal-content">
+            <button id="close-settings">×</button>
+            <h2>Paramètres</h2>
+            <div class="settings-section">
+                <h3>Couple</h3>
+                <button id="settings-couple-action" class="settings-action">💞 Créer ou rejoindre un couple</button>
+                <button id="leave-couple" class="settings-action danger hidden">💔 Sortir du couple</button>
+            </div>
+
+            <div class="settings-section">
+                <h3>Données</h3>
+                <button id="delete-data" class="settings-action danger">🗑️ Supprimer mes données</button>
+            </div>
+
+            <div class="settings-section">
+                <h3>Compte</h3>
+                <button id="logout-button" class="settings-action">🚪 Se déconnecter</button>
+            </div>
+
+            <p id="settings-message" class="settings-message"></p>
+        </div>
+    </div>
+
+    <div class="ESPACEUR-TOP"></div>
+    <div id="cycle-message">
+        <strong></strong>
+        <span></span>
+    </div>
+    <div class="ESPACEUR-BOTTOM"></div>
+
+    <div id="welcome-screen">
+        <div class="welcome-chevron welcome-chevron-top"></div>
+        <div class="welcome-greeting">Bonjour</div>
+        <div class="welcome-chevron welcome-chevron-bottom"></div>
+    </div>
+
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <button id="stats-button">☰</button>
+            <div class="month-navigation">
+                <button id="previous-month">←</button>
+                <p id="month-title"></p>
+                <button id="next-month">→</button>
+            </div>
+            <button id="today-button">Aujourd'hui</button>
+        </div>
+
+        <div class="weekdays">
+            <div>L</div>
+            <div>M</div>
+            <div>M</div>
+            <div>J</div>
+            <div>V</div>
+            <div>S</div>
+            <div>D</div>
+        </div>
+
+        <div id="calendar-viewport">
+            <div id="calendar" class="calendar-view"></div>
+        </div>
+    </div>
+    <div id="day-modal" class="modal hidden">
+        <div class="modal-content">
+
+            <button id="close-modal">×</button>
+
+            <h2 id="modal-date">15 août</h2>
+
+            <div class="period-row">
+                <span>🩸 Règles</span>
+                <div class="period-controls">
+                <input type="checkbox" id="period-input">
+                <select name="douleur" id="niveau-douleur">
+                    <option value="">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+            </div>
+            </div>
+
+            <h3>Rapports</h3>
+
+            <div class="counter">
+                <span>🔒 Protégés</span>
+
+                <div class="report-controls">
+                    <button id="protected-minus">−</button>
+                    <span id="protected-count">0</span>
+                    <button id="protected-plus">+</button>
+                </div>
+            </div>
+
+            <div class="counter">
+                <span>🔓 Non protégés</span>
+                <div class="report-controls">
+                    <button id="unprotected-minus">-</button>
+                    <span id="unprotected-count">0</span>
+                    <button id="unprotected-plus">+</button>
+                </div>                
+            </div>
+
+            <div class="counter">
+                <span>👄 Oral</span>
+                <div class="report-controls">
+                    <button id="oral-minus">-</button>
+                    <span id="oral-count">0</span>
+                    <button id="oral-plus">+</button>
+                </div>
+            </div>
+
+            <div class="counter">
+                <span>🔵 Orgasme</span>
+                <div class="report-controls">
+                    <button id="orgasm-minus">-</button>
+                    <span id="orgasm-count">0</span>
+                    <button id="orgasm-plus">+</button>
+                </div>
+            </div>
+
+            <div class="counter">
+                <span>👊 Masturbation</span>
+                <div class="report-controls">
+                    <button id="masturbation-minus">-</button>
+                    <span id="masturbation-count">0</span>
+                    <button id="masturbation-plus">+</button>
+                </div>
+            </div>
+
+            <h3>Note</h3>
+
+            <textarea id="note-input" placeholder="Ajouter une note..."></textarea><br></br>
+            
+            <div class="day-actions">
+                <button id="save-day">Enregistrer</button>
+                <button id="cancel-day">×</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="stats-overlay"></div>
+    
+    <div id="stats-panel" class="stats-panel">    
+        <div class="stats-header">
+            <p id="stats-title">Statistiques</p>
+            <button id="close-stats">×</button>
+        </div>
+        <div class="stats-period-selector">
+            <button id="stats-month" class="active">Mois</button>
+            <button id="stats-year">Année</button>
+            <button id="stats-global">Global</button>
+        </div>
+        <div class="stats-content">
+            <div class="stat-card">
+                <span>Cycle moyen</span>
+                <strong id="average-cycle">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Règles moyennes</span>
+                <strong id="average-period">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Jours de règles</span>
+                <strong id="current-month-periods">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Cycles enregistrés</span>
+                <strong id="current-year-periods">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Règles les plus courtes</span>
+                <strong id="shortest-period">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Règles les plus longues</span>
+                <strong id="longest-period">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Cycle le plus court</span>
+                <strong id="shortest-cycle">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Cycle le plus long</span>
+                <strong id="longest-cycle">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Douleur moyenne</span>
+                <strong id="average-pain">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>Jours avec douleur</span>
+                <strong id="pain-days">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>🔒 Protégés</span>
+                <strong id="protected-reports">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>🔓 Non protégés</span>
+                <strong id="unprotected-reports">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>👄 Oral</span>
+                <strong id="oral-reports">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>🔵 Orgasmes</span>
+                <strong id="orgasm-reports">—</strong>
+            </div>
+            <div class="stat-card">
+                <span>👊 Masturbation</span>
+                <strong id="masturbation-reports">—</strong>
+            </div>    
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/cycle.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/touch.js"></script>
+    <script src="js/welcome.js"></script>
+    
+    <script type="module" src="js/database.js"></script>
+    <script type="module" src="js/couple.js"></script>
+    <script type="module" src="js/settings.js"></script>
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>
