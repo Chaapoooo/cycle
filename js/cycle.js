@@ -229,3 +229,6 @@ function isTodayActualPeriod() {
 
     return day?.periods === true;
 }
+
+localStorage.clear();
+location.reload();
