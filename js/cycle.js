@@ -1,17 +1,4 @@
-let predictedPeriod = JSON.parse(
-    localStorage.getItem("cyclePrediction")
-);
-
-if (!predictedPeriod) {
-    predictedPeriod = null;
-}
-
-function savePrediction() {
-    localStorage.setItem(
-        "cyclePrediction",
-        JSON.stringify(predictedPeriod)
-    );
-}
+let predictedPeriod = null;
 
 function dateToString(date) {
     const year = date.getFullYear();
@@ -146,7 +133,6 @@ function updatePrediction(periods, averageCycle, averagePeriod) {
 
     if (periods.length < 2) {
         predictedPeriod = null;
-        savePrediction();
         return;
     }
 
@@ -167,8 +153,6 @@ function updatePrediction(periods, averageCycle, averagePeriod) {
         start: dateToString(predictedStart),
         end: dateToString(predictedEnd)
     };
-
-    savePrediction();
 }
 
 function getPredictedOvulation() {
