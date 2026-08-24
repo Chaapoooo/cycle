@@ -46,25 +46,9 @@ function renderCalendar() {
         if (isPredicted && !day.periods) {
             element.classList.add("predicted");
         }
-
-        let predictedPeriodDay = false;
+        
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-
-        if (periods.length > 0) {
-            const lastPeriod = periods[periods.length - 1];
-            const periodStart = lastPeriod.start;
-            const predictedPeriodEnd = new Date(periodStart);    
-            predictedPeriodEnd.setDate( predictedPeriodEnd.getDate() + Math.round(averagePeriod) - 1 );
-    
-            if ( dayDate >= today && dayDate > periodStart && dayDate <= predictedPeriodEnd && !day.periods) {
-                predictedPeriodDay = true;
-            }
-        }
-
-        if (predictedPeriodDay) {
-            element.classList.add("predicted-period");
-        }
 
         if ( predictedPeriod && !day.periods) {
             const start =new Date( predictedPeriod.start + "T00:00:00" );

@@ -9,31 +9,15 @@ function dateToString(date) {
 }
 
 function isPredictedPeriodDay(date) {
+    if (!predictedPeriod) {
+        return false;
+    }
+
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    if (predictedPeriod) {
-        const start = new Date( predictedPeriod.start + "T00:00:00" );
-        const end = new Date( predictedPeriod.end + "T00:00:00" );
-
-        if ( date >= today && date >= start && date <= end ) {
-            return true;
-        }
-    }
-
-    const periods = findPeriods(getAllDays());
-    if (periods.length > 0) {
-        const lastPeriod = periods[periods.length - 1];
-        const predictedEnd = new Date(lastPeriod.start);
-        const averagePeriod = calculateAveragePeriodLength(periods);
-
-        predictedEnd.setDate( predictedEnd.getDate() + Math.round(averagePeriod) - 1 );
-        if ( date >= today && date > lastPeriod.start && date <= predictedEnd ) {
-            return true;
-        }
-    }
-
-    return false;
+    today.setHours( 0, 0, 0, 0);
+    const start = new Date(predictedPeriod.start + "T00:00:00");
+    const end = new Date(predictedPeriod.end + "T00:00:00");
+    return (date >= today && date >= start && date <= end);
 }
 
 function findPeriods(days) {
