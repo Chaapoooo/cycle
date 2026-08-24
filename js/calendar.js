@@ -178,7 +178,7 @@ function changeMonth(direction) {
                 currentMonth = 0;
                 currentYear++;
             }
-            renderCalendar();
+            window.renderCalendar();
         }, 150);
     } else {
         calendarElement.classList.add("slide-right");
@@ -188,7 +188,7 @@ function changeMonth(direction) {
                 currentMonth = 11;
                 currentYear--;
             }
-            renderCalendar();
+            window.renderCalendar();
         }, 150);
     }
 }
