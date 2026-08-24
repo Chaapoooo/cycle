@@ -298,7 +298,7 @@ async function openDayModal(day, sourceRect) {
     const isTodayPrediction =
     dayDate.getTime() === today.getTime() &&
     isPredictedPeriodDay(dayDate);
-    periodInput.checked = editingDay.periods || isTodayPrediction;
+    periodInput.checked = editingDay.periods;
 
     painInput.value = editingDay.pain;
 
