@@ -130,7 +130,7 @@ export async function loadUserData() {
             }
         }
     }
-    calendarData = loadedCalendar;
+    window.calendarData = loadedCalendar;
 
     return {
         calendarData: loadedCalendar,
@@ -323,7 +323,7 @@ export async function deleteMySoloData() {
         throw periodsError;
     }
 
-    calendarData = {};
+    window.calendarData = {};
     if (typeof window.renderCalendar === "function") {
         window.renderCalendar();
     }
