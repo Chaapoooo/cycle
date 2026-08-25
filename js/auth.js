@@ -36,7 +36,7 @@ function updateAuthMode() {
     authForm.reset();
     if (authMode === "login") {
         authTitle.textContent = "Bienvenue 👋";
-        authSubtitle.textContent = "VOS données.";
+        authSubtitle.textContent = "VOS règles, VOS données.";
         authConfirmField.classList.add("hidden");
         authConfirm.required = false;
         authSubmit.textContent = "Se connecter";
