@@ -520,7 +520,7 @@ body {
 
 .day {
     position: relative;
-    height: 66px;
+    height: 72px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -561,13 +561,13 @@ body {
 
 .day-events {
     min-height: 16px;
+    max-width: 100%;
     margin-top: 3px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    max-width: 100%;
-    overflow: hidden;
     white-space: nowrap;
 }
 
@@ -579,6 +579,7 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     border-radius: 5px;
     font-size: 6px;
     line-height: 1;
@@ -1239,8 +1240,8 @@ body {
     background:
         linear-gradient(
             145deg,
-            rgba(27, 34, 51, 0.98),
-            rgba(11, 16, 27, 0.98)
+            #0a0e16,
+            #0a0d12
         );
     border-right: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow:
