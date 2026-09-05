@@ -1,4 +1,10 @@
+const now = new Date();
+
+let currentYear = now.getFullYear();
+let currentMonth = now.getMonth();
+
 function renderCalendar() {
+    console.log("MOIS INITIAL :", currentMonth, currentYear);
     calendar.innerHTML = "";
     updateMonthTitle();
 
@@ -41,9 +47,9 @@ function renderCalendar() {
             element.classList.add("ovulation");
         }
 
-        const isPredicted = isPredictedPeriodDay(dayDate);
+        const isPredicted = !day.periods && predictedPeriod && isPredictedPeriodDay(dayDate);
 
-        if (isPredicted && !day.periods) {
+        if (isPredicted) {
             element.classList.add("predicted");
         }
         

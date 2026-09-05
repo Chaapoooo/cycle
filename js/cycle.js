@@ -165,42 +165,38 @@ function getCyclePhase(date) {
         return null;
     }
 
-    for (let i = 0; i < periods.length; i++) {
-        const currentPeriod = periods[i];
+    const lastPeriod = periods[periods.length - 1];
 
-        if ( date >= currentPeriod.start && date <= currentPeriod.end ) {
-            return "period";
-        }
+    if (date >= lastPeriod.start && date <= lastPeriod.end) {
+        return "period";
+    }
 
-        let nextPeriodStart = null;
+    if (!predictedPeriod) {
+        return null;
+    }
 
-        if (i < periods.length - 1) {
-            nextPeriodStart = periods[i + 1].start;
-        } else if (predictedPeriod) {
-            nextPeriodStart = new Date( predictedPeriod.start + "T00:00:00" );
-        }
+    const nextPeriodStart = new Date(predictedPeriod.start + "T00:00:00");
+    nextPeriodStart.setHours( 0, 0, 0, 0);
+    const ovulation = new Date(nextPeriodStart);
+    ovulation.setDate(ovulation.getDate() - 14);
+    ovulation.setHours(0, 0, 0, 0);
+    const normalizedDate = new Date(date);
+    normalizedDate.setHours( 0, 0, 0, 0);
 
-        if (!nextPeriodStart) {
-            continue;
-        }
+    if (normalizedDate <= lastPeriod.end) {
+        return null;
+    }
 
-        const ovulation = new Date(nextPeriodStart);
-        ovulation.setDate( ovulation.getDate() - 14 );
-        ovulation.setHours(0, 0, 0, 0 );
-        const normalizedDate =new Date(date);
-        normalizedDate.setHours(0, 0, 0, 0 );
+    if (normalizedDate < ovulation) {
+        return "follicular";
+    }
 
-        if ( normalizedDate > currentPeriod.end && normalizedDate < ovulation ) {
-            return "follicular";
-        }
+    if (normalizedDate.getTime() === ovulation.getTime()) {
+        return "ovulation";
+    }
 
-        if (normalizedDate.getTime() === ovulation.getTime() ) {
-            return "ovulation";
-        }
-
-        if (normalizedDate > ovulation && normalizedDate < nextPeriodStart ) {
-            return "luteal";
-        }
+    if ( normalizedDate > ovulation && normalizedDate < nextPeriodStart) {
+        return "luteal";
     }
 
     return null;

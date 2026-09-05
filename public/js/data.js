@@ -1,5 +1,8 @@
-let currentMonth = 7;
-let currentYear = 2026;
+const now = new Date();
+
+let currentMonth = now.getMonth();
+let currentYear = now.getFullYear();
+
 const monthTitle = document.getElementById("month-title");
 var calendarData = {};
 
