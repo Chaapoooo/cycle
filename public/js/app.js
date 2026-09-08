@@ -295,10 +295,7 @@ async function openDayModal(day, sourceRect) {
     today.setHours(0, 0, 0, 0);
     dayDate.setHours(0, 0, 0, 0);
 
-    const isTodayPrediction =
-    dayDate.getTime() === today.getTime() &&
-    isPredictedPeriodDay(dayDate);
-    periodInput.checked = editingDay.periods || isTodayPrediction;
+    periodInput.checked = editingDay.periods;
 
     painInput.value = editingDay.pain;
 
@@ -338,6 +335,10 @@ window.openDayModal = openDayModal;
 window.closeDayModalSave = closeDayModalSave;
 
 async function closeDayModalSave() {
+    const predictionBeforeSave = predictedPeriod ? {start: predictedPeriod.start,end: predictedPeriod.end}: null;
+    const selectedDate = dateToString(new Date(currentYear, currentMonth, selectedDay.date));
+    const wasPredictedStart = predictionBeforeSave !== null && selectedDate === predictionBeforeSave.start;
+
     selectedDay.periods = periodInput.checked;
     selectedDay.pain = Number(painInput.value);
     selectedDay.note = noteInput.value;
@@ -347,6 +348,19 @@ async function closeDayModalSave() {
     selectedDay.reports.orgasm = editingDay.reports.orgasm;
     selectedDay.reports.masturbation = editingDay.reports.masturbation;
 
+    if (selectedDay.periods && wasPredictedStart && predictionBeforeSave) {
+        const start = new Date(predictionBeforeSave.start + "T00:00:00");
+        const end = new Date(predictionBeforeSave.end + "T00:00:00");
+
+        for (let date =new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
+            const days = getMonthData(date.getFullYear(), date.getMonth());
+            const predictedDay = days.find(day => day.date === date.getDate());
+            
+            if (predictedDay) {
+                predictedDay.periods = true;
+            }
+        }
+    }
     try {
         await saveData(selectedDay);
         window.renderCalendar();

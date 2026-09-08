@@ -1,17 +1,4 @@
-let predictedPeriod = JSON.parse(
-    localStorage.getItem("cyclePrediction")
-);
-
-if (!predictedPeriod) {
-    predictedPeriod = null;
-}
-
-function savePrediction() {
-    localStorage.setItem(
-        "cyclePrediction",
-        JSON.stringify(predictedPeriod)
-    );
-}
+let predictedPeriod = null;
 
 function dateToString(date) {
     const year = date.getFullYear();
@@ -22,31 +9,15 @@ function dateToString(date) {
 }
 
 function isPredictedPeriodDay(date) {
+    if (!predictedPeriod) {
+        return false;
+    }
+
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    if (predictedPeriod) {
-        const start = new Date( predictedPeriod.start + "T00:00:00" );
-        const end = new Date( predictedPeriod.end + "T00:00:00" );
-
-        if ( date >= today && date >= start && date <= end ) {
-            return true;
-        }
-    }
-
-    const periods = findPeriods(getAllDays());
-    if (periods.length > 0) {
-        const lastPeriod = periods[periods.length - 1];
-        const predictedEnd = new Date(lastPeriod.start);
-        const averagePeriod = calculateAveragePeriodLength(periods);
-
-        predictedEnd.setDate( predictedEnd.getDate() + Math.round(averagePeriod) - 1 );
-        if ( date >= today && date > lastPeriod.start && date <= predictedEnd ) {
-            return true;
-        }
-    }
-
-    return false;
+    today.setHours( 0, 0, 0, 0);
+    const start = new Date(predictedPeriod.start + "T00:00:00");
+    const end = new Date(predictedPeriod.end + "T00:00:00");
+    return (date >= today && date >= start && date <= end);
 }
 
 function findPeriods(days) {
@@ -146,7 +117,6 @@ function updatePrediction(periods, averageCycle, averagePeriod) {
 
     if (periods.length < 2) {
         predictedPeriod = null;
-        savePrediction();
         return;
     }
 
@@ -167,8 +137,6 @@ function updatePrediction(periods, averageCycle, averagePeriod) {
         start: dateToString(predictedStart),
         end: dateToString(predictedEnd)
     };
-
-    savePrediction();
 }
 
 function getPredictedOvulation() {
@@ -197,42 +165,38 @@ function getCyclePhase(date) {
         return null;
     }
 
-    for (let i = 0; i < periods.length; i++) {
-        const currentPeriod = periods[i];
+    const lastPeriod = periods[periods.length - 1];
 
-        if ( date >= currentPeriod.start && date <= currentPeriod.end ) {
-            return "period";
-        }
+    if (date >= lastPeriod.start && date <= lastPeriod.end) {
+        return "period";
+    }
 
-        let nextPeriodStart = null;
+    if (!predictedPeriod) {
+        return null;
+    }
 
-        if (i < periods.length - 1) {
-            nextPeriodStart = periods[i + 1].start;
-        } else if (predictedPeriod) {
-            nextPeriodStart = new Date( predictedPeriod.start + "T00:00:00" );
-        }
+    const nextPeriodStart = new Date(predictedPeriod.start + "T00:00:00");
+    nextPeriodStart.setHours( 0, 0, 0, 0);
+    const ovulation = new Date(nextPeriodStart);
+    ovulation.setDate(ovulation.getDate() - 14);
+    ovulation.setHours(0, 0, 0, 0);
+    const normalizedDate = new Date(date);
+    normalizedDate.setHours( 0, 0, 0, 0);
 
-        if (!nextPeriodStart) {
-            continue;
-        }
+    if (normalizedDate <= lastPeriod.end) {
+        return null;
+    }
 
-        const ovulation = new Date(nextPeriodStart);
-        ovulation.setDate( ovulation.getDate() - 14 );
-        ovulation.setHours(0, 0, 0, 0 );
-        const normalizedDate =new Date(date);
-        normalizedDate.setHours(0, 0, 0, 0 );
+    if (normalizedDate < ovulation) {
+        return "follicular";
+    }
 
-        if ( normalizedDate > currentPeriod.end && normalizedDate < ovulation ) {
-            return "follicular";
-        }
+    if (normalizedDate.getTime() === ovulation.getTime()) {
+        return "ovulation";
+    }
 
-        if (normalizedDate.getTime() === ovulation.getTime() ) {
-            return "ovulation";
-        }
-
-        if (normalizedDate > ovulation && normalizedDate < nextPeriodStart ) {
-            return "luteal";
-        }
+    if ( normalizedDate > ovulation && normalizedDate < nextPeriodStart) {
+        return "luteal";
     }
 
     return null;
