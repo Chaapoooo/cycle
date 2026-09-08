@@ -1,8 +1,3 @@
-const now = new Date();
-
-let currentYear = now.getFullYear();
-let currentMonth = now.getMonth();
-
 function renderCalendar() {
     console.log("MOIS INITIAL :", currentMonth, currentYear);
     calendar.innerHTML = "";
@@ -52,7 +47,7 @@ function renderCalendar() {
         if (isPredicted) {
             element.classList.add("predicted");
         }
-        
+
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
@@ -159,7 +154,7 @@ function changeMonth(direction) {
     const calendarElement = document.getElementById("calendar");
     calendarElement.classList.remove("slide-left", "slide-right");
     void calendarElement.offsetWidth;
-    
+
     if (direction === "next") {
         calendarElement.classList.add("slide-left");
         setTimeout(() => {
