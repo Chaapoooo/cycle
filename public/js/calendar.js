@@ -85,9 +85,9 @@ function renderCalendar() {
                 dayEvents.appendChild(badge);
             }
 
-            if (day.periods) {
+            /*if (day.periods) {
                 addEventBadge( "🩸", 1, "event-period" );
-            }
+            }*/
 
             if (day.reports.protected !== 0) {
                 addEventBadge("🔒", day.reports.protected, "event-protected" );

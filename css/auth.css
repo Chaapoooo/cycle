@@ -1,0 +1,132 @@
+#auth-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: radial-gradient(circle at 50% 20%, rgba(255, 116, 206, 0.08), transparent 35%), #111827;
+    overflow: hidden;
+}
+
+.auth-card {
+    width: min(100%, 380px);
+    padding: 30px 24px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, rgba(29, 37, 55, 0.92), rgba(18, 24, 39, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.auth-logo {
+    margin-bottom: 28px;
+    color: #ff74ce;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.auth-heading {
+    margin-bottom: 26px;
+}
+
+.auth-heading h1 {
+    margin: 0;
+    color: white;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.auth-heading p {
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 13px;
+}
+
+.auth-field {
+    margin-bottom: 14px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.auth-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.045);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.auth-field input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.auth-field input:focus {
+    border-color: rgba(255, 116, 206, 0.45);
+    background: rgba(255, 116, 206, 0.045);
+}
+
+#auth-submit {
+    width: 100%;
+    height: 46px;
+    margin-top: 8px;
+    border: 1px solid rgba(255, 190, 225, 0.15);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #d51b94, #d94fa8);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 116, 206, 0.16);
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+#auth-submit:active {
+    transform: scale(0.98);
+    filter: brightness(0.9);
+}
+
+#auth-switch {
+    width: 100%;
+    margin-top: 16px;
+    padding: 8px 0;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.48);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+#auth-switch:active {
+    color: white;
+}
+
+.auth-error {
+    min-height: 16px;
+    margin: 12px 0 0;
+    text-align: center;
+    color: #ff6b86;
+    font-size: 11px;
+}

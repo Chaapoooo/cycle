@@ -1,0 +1,28 @@
+html {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    background: #0a0e16;
+    color: white;
+    font-family: "Inter", sans-serif;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.ESPACEUR-TOP {
+    height: 1%;
+}
+
+.ESPACEUR-BOTTOM {
+    height: 5%;
+}

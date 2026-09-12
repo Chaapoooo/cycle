@@ -283,7 +283,8 @@ async function openDayModal(day, sourceRect) {
     selectedDay = day;
     editingDay = structuredClone(day);
 
-    modalDate.textContent = formatDate(editingDay.date);
+    const formattedDate = formatDate(editingDay.date);
+    modalDate.textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
 
     const dayDate = new Date(
         currentYear,
@@ -328,7 +329,13 @@ cancelDay.addEventListener("click", closeDayModal);
 saveDay.addEventListener("click", closeDayModalSave);
 
 function closeDayModal() {
-    modal.classList.add("hidden");
+    modalContent.classList.remove("animate-in");
+    modalContent.classList.add("animate-out");
+    
+    setTimeout(() => {
+        modal.classList.add("hidden");
+        modalContent.classList.remove("animate-out");
+    }, 125);
 }
 
 window.openDayModal = openDayModal;
@@ -364,7 +371,14 @@ async function closeDayModalSave() {
     try {
         await saveData(selectedDay);
         window.renderCalendar();
-        modal.classList.add("hidden");
+
+        modalContent.classList.remove("animate-in");
+        modalContent.classList.add("animate-out");
+        
+        setTimeout(() => {
+            modal.classList.add("hidden");
+            modalContent.classList.remove("animate-out");
+        }, 125);
     } catch (error) {
         console.error("Erreur de sauvegarde :",error);
         alert("Impossible de sauvegarder les données.");

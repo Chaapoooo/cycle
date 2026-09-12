@@ -74,7 +74,14 @@ deleteDataButton.addEventListener("click", async () => {
 
         try {
             await deleteMySoloData();
-            settingsMessage.textContent = "Vos données ont été supprimées.";
+            localStorage.clear();
+            sessionStorage.clear();
+
+            window.clearPrediction();
+            window.clearCalendarData();
+            window.renderCalendar();
+
+            settingsMessage.textContent = "Toutes vos données ont été supprimées.";
         } catch (error) {
             settingsMessage.textContent = error.message;
         }

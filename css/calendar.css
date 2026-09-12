@@ -1,0 +1,316 @@
+/* CALENDAR NAVBAR */
+
+.calendar-header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 10px;
+    gap: 10px;
+    background: rgba(0, 81, 255, 0);
+}
+
+.calendar-header button {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    outline: none;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.04), 0 4px 14px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.calendar-header button:active {
+    transform: scale(0.92);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.month-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+#month-title {
+    min-width: 130px;
+    margin: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.96);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -1.2px;
+    white-space: nowrap;
+}
+
+#previous-month, #next-month {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+#previous-month:active, #next-month:active {
+    transform: scale(0.88);
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#stats-button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.9);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035));
+    font-size: 17px;
+}
+
+#stats-button:active {
+    transform: scale(0.89);
+    background: linear-gradient(145deg, rgba(255, 116, 206, 0.18), rgba(255, 255, 255, 0.05));
+}
+
+#today-button {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    color: rgba(255, 255, 255, 0.95);
+    background: linear-gradient(145deg, rgba(255, 116, 206, 0.16), rgba(255, 116, 206, 0.07));
+    border: 1px solid rgba(255, 116, 206, 0.16);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(255, 116, 206, 0.06);
+}
+
+#today-button:active {
+    transform: scale(0.94);
+    background: linear-gradient(145deg, rgba(255, 116, 206, 0.24), rgba(255, 116, 206, 0.12));
+}
+
+/* WEEKDAYS */
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin: 6px 12px 8px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.weekdays div {
+    padding: 5px 0;
+}
+
+/* CALENDAR */
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 0 12px 20px;
+    text-align: center;
+}
+
+#calendar.slide-left {
+    animation: calendar-slide-left 0.30s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#calendar.slide-right {
+    animation: calendar-slide-right 0.30s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes calendar-slide-left {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(-80px); }
+}
+
+@keyframes calendar-slide-right {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(80px); }
+}
+
+.day {
+    position: relative;
+    height: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 20px;
+    background: transparent;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.day:active {
+    transform: scale(0.94);
+}
+
+.day-number {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -0.6px;
+    transition: background 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.day-events {
+    overflow: hidden;
+    padding: 0 2px;
+    min-height: 16px;
+    max-width: 100%;
+    margin-top: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: -0.7px;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.day.today .day-events {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+.day.today .day-number {
+    background: linear-gradient(145deg, rgba(255, 116, 206, 0.25), rgba(255, 116, 206, 0.08));
+    border: 1px solid rgba(255, 116, 206, 0.923);
+    box-shadow: 0 0 0 4px rgba(255, 116, 206, 0.105), 0 4px 16px rgba(255, 116, 206, 0.10);
+    color: white;
+    font-weight: 700;
+}
+
+.event-badge {
+    height: 10px;
+    padding: 0 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 5px;
+    font-size: 6px;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.045);
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.event-protected { background: rgba(100, 170, 255, 0.10); border-color: rgba(100, 170, 255, 0.18); }
+.event-unprotected { background: rgba(255, 100, 110, 0.10); border-color: rgba(255, 100, 110, 0.18); }
+.event-oral { background: rgba(255, 116, 206, 0.10); border-color: rgba(255, 116, 206, 0.18); }
+.event-orgasm { background: rgba(160, 120, 255, 0.10); border-color: rgba(160, 120, 255, 0.18); }
+.event-masturbation { background: rgba(255, 255, 255, 0.055); border-color: rgba(255, 255, 255, 0.10); }
+.event-note { background: rgba(255, 255, 255, 0.045); border-color: rgba(255, 255, 255, 0.08); }
+
+.day.period .day-number {
+     background: #501d1d; 
+     border: 1px solid rgba(255, 75, 95, 0.28); 
+     color: white; 
+}
+
+.day.pain-1 .day-number {
+    background: #5c162b;
+    border: 1px solid rgba(255, 80, 115, 0.30);
+    color: white;
+}
+
+.day.pain-2 .day-number {
+    background: #9b1a34;
+    border: 1px solid rgba(255, 80, 110, 0.45);
+    color: white;
+    box-shadow: 0 4px 14px rgba(155, 26, 52, 0.18);
+}
+
+.day.pain-3 .day-number {
+    background: linear-gradient(145deg, #d10d48, #a90b3d);
+    border: 1px solid rgba(255, 110, 145, 0.60);
+    color: white;
+    box-shadow: 0 5px 18px rgba(209, 13, 72, 0.25);
+}
+
+.day.predicted .day-number,
+.day.predicted-period .day-number {
+    background: rgba(255, 116, 206, 0.09);
+    border: 1px solid rgba(128, 4, 84, 0.671);
+    color: rgba(255, 195, 249, 0.92);
+}
+
+.day.follicular .day-number {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.day.ovulation .day-number {
+    background: radial-gradient(circle, rgba(255, 0, 204, 0.08), transparent 70%);
+    border: 2px dashed #ff00cc;
+    color: white;
+    box-shadow: 0 0 18px rgba(255, 0, 204, 0.12);
+}
+
+.day.luteal .day-number {
+    background: rgba(131, 201, 255, 0.035);
+    border: 1px solid rgba(131, 201, 255, 0.28);
+    color: rgba(225, 242, 255, 0.90);
+}
+.day.today.period .day-number,
+.day.today.pain-1 .day-number,
+.day.today.pain-2 .day-number,
+.day.today.pain-3 .day-number {
+    box-shadow: 0 0 0 4px rgba(255, 116, 206, 0.06), 0 5px 18px rgba(255, 70, 100, 0.16);
+}
+
+#cycle-message {
+    width: calc(100% - 32px);
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 4px 0 -4%;
+    text-align: center;
+}
+
+#cycle-message strong {
+    display: block;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    line-height: 1.3;
+}
+
+#cycle-message span {
+    display: block;
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+}

@@ -115,7 +115,7 @@ function predictNextPeriod(periods, averageCycleLength) {
 }
 function updatePrediction(periods, averageCycle, averagePeriod) {
 
-    if (periods.length < 2) {
+    if (!periods || periods.length < 2) {
         predictedPeriod = null;
         return;
     }
@@ -150,7 +150,7 @@ function getPredictedOvulation() {
 function isPredictedOvulationDay(date) {
     const ovulation = getPredictedOvulation();
     if (!ovulation) { return false }
-    
+
     const today = new Date();
     today.setHours(0, 0, 0, 0 );
     ovulation.setHours(0, 0, 0, 0 );
