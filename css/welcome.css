@@ -59,7 +59,7 @@
 }
 
 .welcome-chevron-top {
-    transform: translateY(0) scale(1);
+    transform: translateY(15px) scale(1);
 }
 
 .welcome-chevron-bottom {

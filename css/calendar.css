@@ -202,8 +202,7 @@
 
 .day.today .day-number {
     background: linear-gradient(145deg, rgba(255, 116, 206, 0.25), rgba(255, 116, 206, 0.08));
-    border: 1px solid rgba(255, 116, 206, 0.923);
-    box-shadow: 0 0 0 4px rgba(255, 116, 206, 0.105), 0 4px 16px rgba(255, 116, 206, 0.10);
+    border: 1px solid rgba(255, 116, 206, 0.923);    box-shadow: 0 0 0 4px rgba(255, 116, 206, 0.105), 0 4px 16px rgba(255, 116, 206, 0.10);
     color: white;
     font-weight: 700;
 }
