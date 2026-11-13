@@ -1,4 +1,4 @@
-let predictedPeriod = null;
+let predictedPeriod = [];
 
 function dateToString(date) {
     const year = date.getFullYear();
@@ -9,15 +9,20 @@ function dateToString(date) {
 }
 
 function isPredictedPeriodDay(date) {
-    if (!predictedPeriod) {
-        return false;
-    }
+    const checkedDate = new Date(date);
+    checkedDate.setHours(0, 0, 0, 0);
 
     const today = new Date();
-    today.setHours( 0, 0, 0, 0);
-    const start = new Date(predictedPeriod.start + "T00:00:00");
-    const end = new Date(predictedPeriod.end + "T00:00:00");
-    return (date >= today && date >= start && date <= end);
+    today.setHours(0, 0, 0, 0);
+
+    return predictedPeriods.some(period => {
+        const start = new Date(period.start + "T00:00:00");
+        const end = new Date(period.end + "T00:00:00");
+
+        return checkedDate >= today &&
+            checkedDate >= start &&
+            checkedDate <= end;
+    });
 }
 
 function findPeriods(days) {
@@ -109,39 +114,55 @@ function predictNextPeriod(periods, averageCycleLength) {
     const lastPeriod = periods[periods.length - 1];
     const lastStart = lastPeriod.start;
     const predictedStart = new Date(lastStart);
-    predictedStart.setDate( predictedStart.getDate() + averageCycleLength );
+    predictedStart.setDate(predictedStart.getDate() + averageCycleLength);
 
     return predictedStart;
 }
+
 function updatePrediction(periods, averageCycle, averagePeriod) {
+    predictedPeriods = [];
 
     if (!periods || periods.length < 2) {
-        predictedPeriod = null;
         return;
     }
 
-    const lastPeriod = periods[periods.length - 1];
-    const predictedStart = new Date(lastPeriod.start);
-    predictedStart.setDate( predictedStart.getDate() + Math.round(averageCycle) );
-    const today = new Date();
-    today.setHours( 0, 0, 0, 0 );
+    const cycleLength = Math.round(averageCycle);
+    const periodLength = Math.max(1, Math.round(averagePeriod));
 
-    if ( predictedStart < today && !isTodayActualPeriod() ) {
-        predictedStart.setTime( today.getTime() );
+    if (!Number.isFinite(cycleLength) || cycleLength <= 0 ||
+        !Number.isFinite(periodLength)) {
+        return;
     }
 
-    const predictedEnd = new Date(predictedStart);
-    predictedEnd.setDate( predictedEnd.getDate() + Math.round(averagePeriod) - 1);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-    predictedPeriod = {
-        start: dateToString(predictedStart),
-        end: dateToString(predictedEnd)
-    };
+    const horizon = new Date(today);
+    horizon.setDate(horizon.getDate() + 365);
+
+    let predictedStart = new Date(periods[periods.length - 1].start);
+
+    while (predictedStart <= horizon) {
+        predictedStart = new Date(predictedStart);
+        predictedStart.setDate(predictedStart.getDate() + cycleLength);
+
+        const predictedEnd = new Date(predictedStart);
+        predictedEnd.setDate(predictedEnd.getDate() + periodLength - 1);
+
+        // Garde aussi une période qui a commencé avant aujourd'hui,
+        // si elle est encore en cours.
+        if (predictedEnd >= today) {
+            predictedPeriods.push({
+                start: dateToString(predictedStart),
+                end: dateToString(predictedEnd)
+            });
+        }
+    }
 }
 
 function getPredictedOvulation() {
     if (!predictedPeriod) { return null; }
-    const predictedStart = new Date( predictedPeriod.start + "T00:00:00" );
+    const predictedStart = new Date( predictedPeriod[0].start + "T00:00:00" );
     const ovulation = new Date(predictedStart);
     ovulation.setDate(ovulation.getDate() - 14);
     return ovulation;
