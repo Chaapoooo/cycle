@@ -45,7 +45,7 @@ function renderCalendar() {
             element.classList.add("ovulation");
         }
 
-        const isPredicted = !day.periods && predictedPeriod && isPredictedPeriodDay(dayDate);
+        const isPredicted = !day.periods && predictedPeriods && isPredictedPeriodDay(dayDate);
 
         if (isPredicted) {
             element.classList.add("predicted");
@@ -54,9 +54,9 @@ function renderCalendar() {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
-        if ( predictedPeriod && !day.periods) {
-            const start =new Date( predictedPeriod.start + "T00:00:00" );
-            const end = new Date( predictedPeriod.end + "T00:00:00" );
+        if ( predictedPeriods.length !== 0 && !day.periods) {
+            const start =new Date( predictedPeriods[0].start + "T00:00:00" );
+            const end = new Date( predictedPeriods[0].end + "T00:00:00" );
             const dayTimestamp = dayDate.getTime();
             const today = new Date();
             today.setHours(0, 0, 0, 0);

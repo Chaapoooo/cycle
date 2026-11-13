@@ -1,4 +1,4 @@
-let predictedPeriod = [];
+let predictedPeriods = [];
 
 function dateToString(date) {
     const year = date.getFullYear();
@@ -161,8 +161,8 @@ function updatePrediction(periods, averageCycle, averagePeriod) {
 }
 
 function getPredictedOvulation() {
-    if (!predictedPeriod) { return null; }
-    const predictedStart = new Date( predictedPeriod[0].start + "T00:00:00" );
+    if (predictedPeriods.length === 0) { return null; }
+    const predictedStart = new Date(predictedPeriods[0].start + "T00:00:00");
     const ovulation = new Date(predictedStart);
     ovulation.setDate(ovulation.getDate() - 14);
     return ovulation;
@@ -192,11 +192,13 @@ function getCyclePhase(date) {
         return "period";
     }
 
-    if (!predictedPeriod) {
+    const nextPeriod = predictedPeriods[0];
+
+    if (!nextPeriod) {
         return null;
     }
 
-    const nextPeriodStart = new Date(predictedPeriod.start + "T00:00:00");
+    const nextPeriodStart = new Date(nextPeriod.start + "T00:00:00");
     nextPeriodStart.setHours( 0, 0, 0, 0);
     const ovulation = new Date(nextPeriodStart);
     ovulation.setDate(ovulation.getDate() - 14);
