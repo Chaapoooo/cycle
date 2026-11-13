@@ -9,7 +9,10 @@ function renderCalendar() {
 
     const periods = findPeriods(getAllDays());
     const cycleLengths = calculateCycleLengths(periods);
+    const averageCycle = calculateAverageCycleLength(cycleLengths);
     const averagePeriod = calculateAveragePeriodLength(periods);
+
+    updatePrediction(periods, averageCycle, averagePeriod);
 
     if (cycleLengths.length > 0) {
         const averageCycle = calculateAverageCycleLength(cycleLengths);
