@@ -149,8 +149,6 @@ function updatePrediction(periods, averageCycle, averagePeriod) {
         const predictedEnd = new Date(predictedStart);
         predictedEnd.setDate(predictedEnd.getDate() + periodLength - 1);
 
-        // Garde aussi une période qui a commencé avant aujourd'hui,
-        // si elle est encore en cours.
         if (predictedEnd >= today) {
             predictedPeriods.push({
                 start: dateToString(predictedStart),
