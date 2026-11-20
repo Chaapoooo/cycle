@@ -342,7 +342,7 @@ window.openDayModal = openDayModal;
 window.closeDayModalSave = closeDayModalSave;
 
 async function closeDayModalSave() {
-    const predictionBeforeSave = predictedPeriod ? {start: predictedPeriod.start,end: predictedPeriod.end}: null;
+    const predictionBeforeSave = predictedPeriods ? {start: predictedPeriods[0].start,end: predictedPeriods[0].end}: null;
     const selectedDate = dateToString(new Date(currentYear, currentMonth, selectedDay.date));
     const wasPredictedStart = predictionBeforeSave !== null && selectedDate === predictionBeforeSave.start;
 
