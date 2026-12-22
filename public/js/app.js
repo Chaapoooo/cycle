@@ -345,6 +345,24 @@ async function closeDayModalSave() {
     const predictionBeforeSave = predictedPeriods ? {start: predictedPeriods[0].start,end: predictedPeriods[0].end}: null;
     const selectedDate = dateToString(new Date(currentYear, currentMonth, selectedDay.date));
     const wasPredictedStart = predictionBeforeSave !== null && selectedDate === predictionBeforeSave.start;
+    const etaitCoche = selectedDay.periods;
+
+    if(etaitCoche && !periodInput.checked){
+        const date = new Date(selectedDate + "T00:00:00");
+        date.setDate(date.getDate() + 1);
+
+        while(true){
+            const days = getMonthData(date.getFullYear(), date.getMonth());
+            const jourSuivant = days.find(day => day.date == date.getDate());
+
+            if(!jourSuivant || !jourSuivant.periods){
+                break;
+            }
+
+            jourSuivant.periods = false;
+            date.setDate(date.getDate() + 1);
+        }
+    }
 
     selectedDay.periods = periodInput.checked;
     selectedDay.pain = Number(painInput.value);
@@ -355,14 +373,20 @@ async function closeDayModalSave() {
     selectedDay.reports.orgasm = editingDay.reports.orgasm;
     selectedDay.reports.masturbation = editingDay.reports.masturbation;
 
-    if (selectedDay.periods && wasPredictedStart && predictionBeforeSave) {
-        const start = new Date(predictionBeforeSave.start + "T00:00:00");
-        const end = new Date(predictionBeforeSave.end + "T00:00:00");
+    if (selectedDay.periods && predictionBeforeSave) {
+        const start = new Date(selectedDate + "T00:00:00");
+        const predictedStart = new Date(predictionBeforeSave.start + "T00:00:00");
+        const predictedEnd = new Date(predictionBeforeSave.end + "T00:00:00");
 
-        for (let date =new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
+        const duree = Math.round((predictedEnd - predictedStart) / (1000 * 60 * 60 * 24)) + 1;
+
+        const end = new Date(start);
+        end.setDate(end.getDate() + duree - 1);
+
+        for (let date = new Date(start); date <= end; date.setDate(date.getDate() + 1)) {
             const days = getMonthData(date.getFullYear(), date.getMonth());
             const predictedDay = days.find(day => day.date === date.getDate());
-            
+
             if (predictedDay) {
                 predictedDay.periods = true;
             }
