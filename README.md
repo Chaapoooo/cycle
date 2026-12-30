@@ -1,127 +1,139 @@
 # 🌸 Cycles
 
-**Cycles** est une application de suivi menstruel et de suivi de vie intime, conçue pour centraliser ses données, comprendre son cycle et suivre son évolution au fil du temps.
+**Cycles** is a personal menstrual cycle and intimate health tracker designed to help users understand their cycles, keep track of their intimate life and visualize their health history.
 
-L'application propose un calendrier interactif, un journal quotidien personnalisable, des statistiques détaillées et un système de connexion en couple pour associer deux utilisateurs.
-
-L'objectif : offrir un espace personnel, simple et intuitif pour mieux comprendre son corps et garder une trace de son historique.
+The application combines an interactive calendar, daily logs, cycle predictions, detailed statistics and couple integration in one place.
 
 ---
 
-## ✨ Fonctionnalités
+## ✨ Features
 
-### 🗓️ Calendrier menstruel
+### 🗓️ Menstrual Calendar
 
-- Calendrier mensuel interactif.
-- Enregistrement des jours de menstruation.
-- Navigation entre les mois.
-- Accès rapide à la date du jour.
-- Prédiction des prochaines menstruations à partir des cycles enregistrés.
-- Visualisation de l'historique menstruel.
+- Interactive monthly calendar.
+- Track menstrual days.
+- Navigate between months.
+- Quick access to the current date.
+- Predict upcoming periods based on recorded cycles.
+- Visualize menstrual history.
 
-### 📝 Journal quotidien
+### 📝 Daily Journal
 
-Chaque journée peut être personnalisée avec différentes informations :
+Each day can be customized with personal information:
 
-- Présence ou absence de menstruations.
-- Niveau de douleur.
-- Notes personnelles.
-- Suivi de l'activité intime :
-  - Rapports protégés.
-  - Rapports non protégés.
-  - Rapports oraux.
-  - Orgasmes.
+- Menstrual status.
+- Pain level.
+- Personal notes.
+- Intimate activity tracking:
+  - Protected intercourse.
+  - Unprotected intercourse.
+  - Oral sex.
+  - Orgasms.
   - Masturbation.
 
-Les données sont modifiables directement depuis une fenêtre dédiée à chaque journée.
+All information can be edited directly through a dedicated daily entry window.
 
-### 📊 Statistiques
+### 📊 Statistics
 
-Cycles intègre un panneau de statistiques permettant d'analyser son historique selon trois périodes :
+Cycles provides a statistics dashboard with three viewing periods:
 
-- **Mensuel** : données du mois sélectionné.
-- **Annuel** : données de l'année sélectionnée.
-- **Global** : historique complet.
+- **Monthly** — Statistics for the selected month.
+- **Yearly** — Statistics for the selected year.
+- **Global** — Complete recorded history.
 
-Les indicateurs comprennent notamment :
+Available indicators include:
 
-- Durée moyenne du cycle.
-- Durée moyenne des menstruations.
-- Cycle le plus court et le plus long.
-- Menstruations les plus courtes et les plus longues.
-- Niveau moyen de douleur.
-- Nombre de jours douloureux.
-- Nombre de jours de menstruation.
-- Statistiques détaillées sur l'activité intime.
+- Average cycle length.
+- Average period duration.
+- Shortest and longest cycles.
+- Shortest and longest periods.
+- Average pain level.
+- Number of days with pain.
+- Total menstrual days.
+- Detailed intimate activity statistics.
 
-### 💞 Espace couple
+### 💞 Couple Integration
 
-Cycles propose un système d'association entre deux utilisateurs.
+Cycles includes a system to associate two users through an invitation code.
 
-- Création d'un couple.
-- Génération d'un code d'invitation.
-- Possibilité de rejoindre un couple avec un code existant.
-- Actualisation des données après association.
+- Create a couple.
+- Generate an invitation code.
+- Join an existing couple using an invitation code.
+- Refresh user data after joining.
 
-### ☁️ Synchronisation des données
+### ☁️ Cloud synchronization
 
-L'application utilise **Supabase** pour la gestion de ses données.
+Cycles uses [Supabase](https://supabase.com/) as its backend, with a PostgreSQL database for persistent data storage and synchronization.
 
-Cette intégration permet de connecter l'application à une base de données distante plutôt que de dépendre uniquement du stockage local.
+Each installation requires its own Supabase project.
+
+**Important:**
+
+- The repository does not include a shared Supabase instance.
+- Users must create and configure their own Supabase project.
+- Database tables, authentication and Row Level Security policies must be configured independently.
+- Supabase credentials must be provided through the application's configuration.
+
+The original developer's Supabase instance is not intended to be used by external installations.
 
 ---
 
 ## 🛠️ Technologies
 
-| Technologie | Utilisation |
+| Technology | Purpose |
 |---|---|
-| HTML5 | Structure de l'application |
-| CSS3 | Interface et animations |
-| JavaScript | Logique applicative |
-| Vite | Environnement de développement et build |
-| Supabase | Base de données et gestion des données |
-| Supabase JS | Communication avec Supabase |
+| HTML5 | Application structure |
+| CSS3 | Styling and animations |
+| JavaScript | Application logic |
+| Vite | Development environment and build tool |
+| Supabase | Backend and database |
+| PostgreSQL | Data storage |
+| Supabase JS | Supabase API integration |
 
 ---
 
 ## 🚀 Installation
 
-### Prérequis
+### Prerequisites
 
-- Node.js
+- [Node.js](https://nodejs.org/)
 - npm
-- Un projet Supabase configuré
+- A [Supabase](https://supabase.com/) account and project
 
-### 1. Cloner le dépôt
+### 1. Clone the repository
 
 ```bash
 git clone <repository-url>
 cd cycle-app
 ```
 
-### 2. Installer les dépendances
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configurer Supabase
+### 3. Configure Supabase
 
-Configurer les informations de connexion à Supabase dans la configuration utilisée par l'application.
+Create your own Supabase project.
 
-### 4. Lancer en développement
+Configure the database, authentication, tables and Row Level Security policies required by the application.
+
+Provide your Supabase URL and credentials through the application's configuration.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-### 5. Générer la version de production
+### 5. Build for production
 
 ```bash
 npm run build
 ```
 
-Pour prévisualiser le build :
+To preview the production build:
 
 ```bash
 npm run preview
@@ -129,33 +141,57 @@ npm run preview
 
 ---
 
-## 📁 Architecture
+## 📁 Project Structure
 
-L'application est organisée autour de plusieurs modules JavaScript, chacun responsable d'une partie de son fonctionnement.
+Cycles is organized into several JavaScript modules, each responsible for a specific part of the application.
 
-| Module | Responsabilité |
+| Module | Responsibility |
 |---|---|
-| `database.js` | Communication avec Supabase et gestion des couples |
-| Modules calendrier | Gestion des dates et des cycles |
-| Modules statistiques | Calcul et affichage des statistiques |
-| Modules d'interface | Gestion des fenêtres et interactions |
+| `database.js` | Supabase communication and couple management |
+| Calendar modules | Calendar and cycle management |
+| Statistics modules | Statistics calculations and display |
+| UI modules | Interface interactions and modals |
 
 ---
 
-## 🔒 Confidentialité
+## 🔒 Privacy
 
-Les données suivies par Cycles peuvent être particulièrement personnelles et sensibles.
+Cycles handles personal and potentially sensitive information.
 
-L'application s'appuie sur Supabase pour la gestion des données distantes. La confidentialité dépend notamment de la configuration de la base de données, des politiques d'accès (RLS) et de la gestion des comptes.
+Since every installation uses its own Supabase project, users remain responsible for their own backend configuration and data security.
 
-Il est important de ne jamais exposer les clés secrètes Supabase côté client et de contrôler les accès aux données de chaque utilisateur.
+Make sure to:
+
+- Configure appropriate Row Level Security (RLS) policies.
+- Restrict access to each user's personal data.
+- Never expose Supabase service role keys in client-side code.
+- Keep your project credentials secure.
 
 ---
 
 ## 📌 Version
 
-**Version actuelle :** `1.1.0.4`
+**Current version:** `1.1.0.4`
 
 ---
 
-*Cycles — Understand your body, one cycle at a time.* 🌸
+## 🗺️ Roadmap
+
+- [ ] Further improve cycle predictions.
+- [ ] Expand statistics and data visualization.
+- [ ] Improve the couple experience.
+- [ ] Enhance the mobile experience.
+- [ ] Add data export capabilities.
+- [ ] Improve customization options.
+
+---
+
+## 📄 License
+
+To be determined.
+
+---
+
+<p align="center">
+  <i>Cycles — Understand your body, one cycle at a time. 🌸</i>
+</p>
